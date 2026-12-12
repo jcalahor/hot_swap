@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>hot_swap supervisor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="panel" id="header">
+    <span class="badge off" id="conn">NO SUPERVISOR</span>
+    <span id="summary">waiting for supervisor… (start it with: cargo run -p supervisor)</span>
+  </header>
+
+  <section class="panel editor-panel valid" id="editor-panel">
+    <div class="panel-title">
+      <span id="editor-title">config JSON defaults: type to edit</span>
+      <span class="warn" id="editor-warn" hidden></span>
+    </div>
+    <div class="editor">
+      <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+      <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    </div>
+    <div class="toolbar">
+      <button id="btn-push" class="primary" title="Ctrl+S">Push <kbd>Ctrl+S</kbd></button>
+      <button id="btn-revert" title="Esc">Revert <kbd>Esc</kbd></button>
+      <button id="btn-defaults" title="Ctrl+R">Defaults <kbd>Ctrl+R</kbd></button>
+      <span class="spacer"></span>
+      <button id="btn-check" title="Ctrl+K">Check now <kbd>Ctrl+K</kbd></button>
+      <button id="btn-purge" title="Ctrl+P">Purge dead <kbd>Ctrl+P</kbd></button>
+    </div>
+  </section>
+
+  <section class="panel status" id="status">ready: edit the config JSON, Ctrl+S to push</section>
+
+  <section class="panel table-panel">
+    <div class="panel-title"><span id="workers-title">workers (0)</span></div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>WORKER</th><th>HEALTH</th><th>PID</th><th>ENDPOINT</th><th>LAST HB</th><th>CONFIG</th></tr>
+        </thead>
+        <tbody id="workers"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel table-panel" id="settings-panel">
+    <div class="panel-title"><span id="settings-title">worker settings (consistency check)</span></div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>WORKER</th><th>VERSION</th><th>REPORTED SETTINGS</th><th>REPORTED</th><th>CHECK</th></tr>
+        </thead>
+        <tbody id="settings"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
